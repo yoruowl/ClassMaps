@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icon for the stairs button on the main map.
+    Button selected (accessible route ON)  -> plain stairs (ic_accessible)
+    Button not selected (accessible OFF)   -> stairs with a slash (ic_stairs_off)
+    MainActivity toggles the selected state.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_accessible" android:state_selected="true" />
+    <item android:drawable="@drawable/ic_stairs_off" />
+</selector>
