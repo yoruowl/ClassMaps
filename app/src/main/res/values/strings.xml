@@ -84,6 +84,17 @@
     <string name="error_pick_day">Please pick at least one day</string>
     <string name="class_added_msg">Class added</string>
 
+    <string name="edit_class_title">Edit Class</string>
+    <string name="save_changes_button">Save Changes</string>
+    <string name="class_updated_msg">Class updated</string>
+    <string name="delete_class_title">Delete class?</string>
+    <string name="delete_class_message">Remove %1$s from your schedule?</string>
+    <string name="delete_button">Delete</string>
+    <string name="class_deleted_msg">Class deleted</string>
+    <string name="cd_edit_class">Edit %1$s</string>
+    <string name="cd_delete_class">Delete %1$s</string>
+    <string name="route_to_class_placeholder">Directions to %1$s coming soon</string>
+
     <string-array name="lecture_halls">
         <item>Centennial Hall</item>
         <item>Hibbard Hall</item>
