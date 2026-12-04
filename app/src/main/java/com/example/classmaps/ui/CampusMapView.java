@@ -26,7 +26,6 @@ import com.example.classmaps.R;
 public class CampusMapView extends View {
 
     public interface OnMapTapListener {
-        /** x and y are normalized 0..1 across the view. */
         void onMapTap(float x, float y);
     }
     public static final String HIBBARD = "Hibbard Hall";

@@ -11,16 +11,36 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            style="@style/SurveyHeadingText"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:background="#E6FFFFFF"
-            android:gravity="center"
-            android:padding="16dp"
-            android:text="@string/schedule_title"
-            android:textSize="22sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/schedule_back_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="@color/primary" />
+
+            <TextView
+                style="@style/SurveyHeadingText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="16dp"
+                android:paddingEnd="52dp"
+                android:paddingBottom="16dp"
+                android:text="@string/schedule_title"
+                android:textSize="22sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

@@ -109,4 +109,28 @@
         <item>Phillips</item>
         <item>Hibbard</item>
     </string-array>
+
+    <!-- Google map + indoor floor plans -->
+    <string name="map_marker_snippet">Tap here for floor plans</string>
+    <string name="map_missing_key">Map needs an API key: add MAPS_API_KEY to local.properties</string>
+    <string name="action_directions">Directions</string>
+    <string name="floor_plan_hint">Pinch or double-tap to zoom</string>
+    <string name="room_only">Room %1$s</string>
+    <string name="room_on_floor">Room %1$s · %2$s</string>
+    <string name="floor_not_mapped">No safety map for floor %1$d of %2$s. Showing %3$s.</string>
+    <string name="unknown_building">No floor plans for %1$s yet</string>
+    <string name="room_finder_show_map">Route there</string>
+
+    <string name="route_title">Route to %1$s</string>
+    <string name="route_destination_building">To: %1$s</string>
+    <string name="route_destination_room">To: %1$s %2$s</string>
+    <string name="route_im_here">I\'m here</string>
+    <string name="route_finding_location">Finding your location…</string>
+    <string name="route_loading">Getting walking route…</string>
+    <string name="route_summary">Walk about %1$d min (%2$d m)</string>
+    <string name="route_arrived">You\'ve arrived at %1$s</string>
+    <string name="route_too_far">You\'re about %1$d km from campus. Set the emulator location to campus to test routes.</string>
+    <string name="route_no_location">Couldn\'t get your location. Is location turned on?</string>
+    <string name="route_need_permission">Allow location access to get a walking route.</string>
+    <string name="route_error">Couldn\'t get a route: %1$s</string>
 </resources>

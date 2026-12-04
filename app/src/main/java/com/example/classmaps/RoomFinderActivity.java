@@ -50,7 +50,13 @@ public class RoomFinderActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.room_finder_title)
                 .setMessage(message)
-                .setPositiveButton(android.R.string.ok, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.room_finder_show_map, (dialog, which) -> {
+                    if (selectedBuilding != null) {
+                        startActivity(RouteActivity.createIntent(
+                                this, selectedBuilding.toString(), roomNumber));
+                    }
+                })
                 .show();
     }
 

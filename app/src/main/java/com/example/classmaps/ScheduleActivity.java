@@ -68,7 +68,8 @@ public class ScheduleActivity extends AppCompatActivity {
         emptyScheduleText = (TextView) findViewById(R.id.empty_schedule_text);
 
         Button addClassButton = (Button) findViewById(R.id.add_class_button);
-        addClassButton.setOnClickListener(v -> showClassDialog(null));
+        addClassButton.setOnClickListener(v -> showAddClassDialog());
+        findViewById(R.id.schedule_back_button).setOnClickListener(v -> finish());
     }
 
     /** Opens the class pop-up. Pass null to add a new class, or an existing class to edit it. */
@@ -240,21 +241,12 @@ public class ScheduleActivity extends AppCompatActivity {
     private void addClassRow(final ScheduledClass scheduledClass) {
         View row = getLayoutInflater().inflate(R.layout.item_scheduled_class, classListContainer, false);
         ((TextView) row.findViewById(R.id.class_row_name)).setText(scheduledClass.name);
-        ((TextView) row.findViewById(R.id.class_row_location))
-                .setText(scheduledClass.lectureHall + " " + scheduledClass.room);
-        ((TextView) row.findViewById(R.id.class_row_when))
-                .setText(daysText(scheduledClass.days) + "  |  " + formatTime(scheduledClass.startMinutes)
-                        + " - " + formatTime(scheduledClass.endMinutes));
+        ((TextView) row.findViewById(R.id.class_row_location)).setText(scheduledClass.lectureHall + " " + scheduledClass.room);
+        ((TextView) row.findViewById(R.id.class_row_when)).setText(scheduledClass.days + "  |  " + formatTime(scheduledClass.startMinutes) + " - " + formatTime(scheduledClass.endMinutes));
 
-        ImageButton editButton = (ImageButton) row.findViewById(R.id.class_row_edit);
-        ImageButton deleteButton = (ImageButton) row.findViewById(R.id.class_row_delete);
-        editButton.setContentDescription(getString(R.string.cd_edit_class, scheduledClass.name));
-        deleteButton.setContentDescription(getString(R.string.cd_delete_class, scheduledClass.name));
-
-        editButton.setOnClickListener(v -> showClassDialog(scheduledClass));
-        deleteButton.setOnClickListener(v -> confirmDelete(scheduledClass));
-        row.setOnClickListener(v -> openRouteTo(scheduledClass));
-
+        // Tap a class to get an in-app route to its room.
+        row.setOnClickListener(v -> startActivity(RouteActivity.createIntent(
+                this, scheduledClass.lectureHall, scheduledClass.room)));
         classListContainer.addView(row);
     }
 
