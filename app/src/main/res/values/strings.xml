@@ -27,6 +27,7 @@
     <string name="room_finder_true">True</string>
     <string name="room_finder_false">False</string>
     <string name="room_finder_not_set">Not set</string>
+    <string name="room_finder_invalid_building">Choose a building from the list</string>
 
     <string name="arrived_banner">Arrived at Schneider Hall!</string>
     <string name="route_completed">Route Completed</string>
