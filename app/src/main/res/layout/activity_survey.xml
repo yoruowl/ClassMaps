@@ -110,31 +110,53 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:text="@string/encounter_obstacle" />
+                    android:text="@string/find_room_easily" />
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        style="@style/SwitchSideLabel"
-                        android:layout_width="wrap_content"
+                    <Button
+                        android:id="@+id/room_star_1"
+                        style="@style/StarButtonStyle"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/no_label" />
+                        android:layout_weight="1"
+                        android:text="@string/star_unselected" />
 
-                    <Switch
-                        android:id="@+id/obstacle_switch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <TextView
-                        style="@style/SwitchSideLabel"
-                        android:layout_width="wrap_content"
+                    <Button
+                        android:id="@+id/room_star_2"
+                        style="@style/StarButtonStyle"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/yes_label" />
+                        android:layout_weight="1"
+                        android:text="@string/star_unselected" />
+
+                    <Button
+                        android:id="@+id/room_star_3"
+                        style="@style/StarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/star_unselected" />
+
+                    <Button
+                        android:id="@+id/room_star_4"
+                        style="@style/StarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/star_unselected" />
+
+                    <Button
+                        android:id="@+id/room_star_5"
+                        style="@style/StarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/star_unselected" />
                 </LinearLayout>
 
                 <TextView
@@ -142,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:text="@string/find_room_easily" />
+                    android:text="@string/encounter_obstacle" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -158,7 +180,7 @@
                         android:text="@string/no_label" />
 
                     <Switch
-                        android:id="@+id/room_switch"
+                        android:id="@+id/obstacle_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 

@@ -12,9 +12,10 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SurveyActivity extends AppCompatActivity implements View.OnClickListener {
 
     private Button[] starButtons;
+    private Button[] roomStarButtons;
     private Switch obstacleSwitch;
-    private Switch roomSwitch;
     private int selectedRating = 0;
+    private int selectedRoomRating = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,8 +34,19 @@ public class SurveyActivity extends AppCompatActivity implements View.OnClickLis
             starButtons[i].setOnClickListener(this);
         }
 
+        roomStarButtons = new Button[] {
+                (Button) findViewById(R.id.room_star_1),
+                (Button) findViewById(R.id.room_star_2),
+                (Button) findViewById(R.id.room_star_3),
+                (Button) findViewById(R.id.room_star_4),
+                (Button) findViewById(R.id.room_star_5)
+        };
+
+        for (int i = 0; i < roomStarButtons.length; i++) {
+            roomStarButtons[i].setOnClickListener(this);
+        }
+
         obstacleSwitch = (Switch) findViewById(R.id.obstacle_switch);
-        roomSwitch = (Switch) findViewById(R.id.room_switch);
 
         Button submitButton = (Button) findViewById(R.id.submit_button);
         Button maybeLaterButton = (Button) findViewById(R.id.maybe_later_button);
@@ -56,15 +68,24 @@ public class SurveyActivity extends AppCompatActivity implements View.OnClickLis
             updateRating(4);
         } else if (id == R.id.star_5) {
             updateRating(5);
+        } else if (id == R.id.room_star_1) {
+            updateRoomRating(1);
+        } else if (id == R.id.room_star_2) {
+            updateRoomRating(2);
+        } else if (id == R.id.room_star_3) {
+            updateRoomRating(3);
+        } else if (id == R.id.room_star_4) {
+            updateRoomRating(4);
+        } else if (id == R.id.room_star_5) {
+            updateRoomRating(5);
         } else if (id == R.id.submit_button) {
             boolean encounteredObstacle = obstacleSwitch.isChecked();
-            boolean foundRoomEasily = roomSwitch.isChecked();
 
             String yesText = getString(R.string.yes_label);
             String noText = getString(R.string.no_label);
-            String summary = "Rating: " + selectedRating + "/5"
-                    + " | Obstacle: " + (encounteredObstacle ? yesText : noText)
-                    + " | Found room: " + (foundRoomEasily ? yesText : noText);
+            String summary = "Route: " + selectedRating + "/5"
+                    + " | Found room: " + selectedRoomRating + "/5"
+                    + " | Obstacle: " + (encounteredObstacle ? yesText : noText);
             Toast.makeText(this, summary, Toast.LENGTH_SHORT).show();
 
             if (encounteredObstacle) {
@@ -80,11 +101,20 @@ public class SurveyActivity extends AppCompatActivity implements View.OnClickLis
 
     private void updateRating(int rating) {
         selectedRating = rating;
-        for (int i = 0; i < starButtons.length; i++) {
+        updateStars(starButtons, rating);
+    }
+
+    private void updateRoomRating(int rating) {
+        selectedRoomRating = rating;
+        updateStars(roomStarButtons, rating);
+    }
+
+    private void updateStars(Button[] buttons, int rating) {
+        for (int i = 0; i < buttons.length; i++) {
             if (i < rating) {
-                starButtons[i].setText(getString(R.string.star_selected));
+                buttons[i].setText(getString(R.string.star_selected));
             } else {
-                starButtons[i].setText(getString(R.string.star_unselected));
+                buttons[i].setText(getString(R.string.star_unselected));
             }
         }
     }
