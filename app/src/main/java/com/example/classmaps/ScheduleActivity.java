@@ -61,6 +61,7 @@ public class ScheduleActivity extends AppCompatActivity {
 
         Button addClassButton = (Button) findViewById(R.id.add_class_button);
         addClassButton.setOnClickListener(v -> showAddClassDialog());
+        findViewById(R.id.schedule_back_button).setOnClickListener(v -> finish());
     }
 
     private void showAddClassDialog() {
@@ -174,11 +175,12 @@ public class ScheduleActivity extends AppCompatActivity {
     private void addClassRow(ScheduledClass scheduledClass) {
         View row = getLayoutInflater().inflate(R.layout.item_scheduled_class, classListContainer, false);
         ((TextView) row.findViewById(R.id.class_row_name)).setText(scheduledClass.name);
-        ((TextView) row.findViewById(R.id.class_row_location))
-                .setText(scheduledClass.lectureHall + " " + scheduledClass.room);
-        ((TextView) row.findViewById(R.id.class_row_when))
-                .setText(scheduledClass.days + "  |  " + formatTime(scheduledClass.startMinutes)
-                        + " - " + formatTime(scheduledClass.endMinutes));
+        ((TextView) row.findViewById(R.id.class_row_location)).setText(scheduledClass.lectureHall + " " + scheduledClass.room);
+        ((TextView) row.findViewById(R.id.class_row_when)).setText(scheduledClass.days + "  |  " + formatTime(scheduledClass.startMinutes) + " - " + formatTime(scheduledClass.endMinutes));
+
+        // Tap a class to get an in-app route to its room.
+        row.setOnClickListener(v -> startActivity(RouteActivity.createIntent(
+                this, scheduledClass.lectureHall, scheduledClass.room)));
         classListContainer.addView(row);
         emptyScheduleText.setVisibility(View.GONE);
     }
