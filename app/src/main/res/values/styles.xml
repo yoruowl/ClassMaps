@@ -97,4 +97,10 @@
     <style name="DayCheckBox" parent="BaseSurveyText">
         <item name="android:buttonTint">#3F51B5</item>
     </style>
+
+    <style name="ClassRowIconButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
 </resources>
