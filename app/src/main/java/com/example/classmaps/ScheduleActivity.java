@@ -68,7 +68,7 @@ public class ScheduleActivity extends AppCompatActivity {
         emptyScheduleText = (TextView) findViewById(R.id.empty_schedule_text);
 
         Button addClassButton = (Button) findViewById(R.id.add_class_button);
-        addClassButton.setOnClickListener(v -> showAddClassDialog());
+        addClassButton.setOnClickListener(v -> showClassDialog(null));
         findViewById(R.id.schedule_back_button).setOnClickListener(v -> finish());
     }
 
